@@ -1,0 +1,535 @@
+Selenium    :   To automate the "web-applications",  we use selenium
+
+To install selenium
+    Go to command prompt    -->     pip install selenium
+    The above command will install the latest version of selenium
+
+    To install the specific version of selenium
+    Go to command prompt    -->     pip install selenium==version
+
+    To upgrade the selenium version
+    Go to command prompt    -->     pip install --upgrade selenium
+                                    pip install -U selenium
+
+    To upgrade to a specific version
+    Go to command prompt    -->     pip install --upgrade selenium==version
+                                    pip install -U selenium==version
+
+To check if selenium is installed properly or not
+        Go to command prompt    -->     pip show selenium
+        Tha above command will give all the details about selenium
+
+To check the selenium version
+        import selenium
+        selenium.__version__
+
+In command prompt
+    *   pip list        --> This gives the list of all the installed packages
+    *   pip --version   --> This gives the list of all the installed packages
+
+To check if selenium is available in the project
+    Open Pycharm    --> click on hamburger button --> file -->  settings    --> Project:ProjectName --> Python Interpreter
+    This will give the list of all the available packages
+    Check for selenium
+    If selenium is available, then selenium is present in the project
+    If selenium is not available, then selenium is not present in the project
+
+When selenium is not available, click on "+" and enter the package name and install the package
+
+####################################################################################################################
+
+SELENIUM ARCHITECTURE
+
+CLIENT LIBRARIES / LANGUAGE BINDINGS
+•	Selenium supports multiple languages such as Python, Java, C#, JavaScript, Ruby.
+•	Client libraries provide various methods to perform different browser actions. e.g. get, title, find_element.
+•	As automation developers we call these methods from our development environment. e.g. VSCode
+•	Once we execute the script, the client libraries convert our code that we have written into a JSON (JavaScript Object Notation) format and sent as a request to Driver over HTTP.
+
+BROWSER DRIVERS
+•	Each browser has its own implementation of "WebDriver" protocol (mandatory services that needs to be implemented in order for selenium to interact with browser) called drivers.
+•	The browser drivers are responsible for controlling the actual browsers since the browser implementation details will be known only to the developer of driver.
+•	Each browser driver will be maintained by respective browser vendor. e.g. Chrome Driver is maintained by Google and Safari Driver is maintained by Apple.
+•	Each method in the client library is mapped to a specific web-service in the driver.
+•	The driver interprets the incoming request from the client and controls the actual browser.
+•	Once the browser operation is complete, the response is sent back to the client/client library by driver in JSON format.
+•	Client library interprets the JSON response and prints the response in readable format in the editor console.
+
+###################################################################################################################
+
+Selenium3   :   We had to install the driver objects.
+                Depending on the browser version, we had to install the specific version of driver.
+                And we had to update the driver whenever browser gets updated
+                SYNTAX  :   from selenium import webdriver
+                            driver = webdriver.Browser(executable_path="path_of_driver")
+
+Selenium4   :   No need to install the driver objects.
+                Everything is taken care internally
+                SYNTAX  :   from selenium import webdriver
+                            driver = webdriver.Browser()
+
+###################################################################################################################
+
+Initialize the Chrome browser
+
+    from selenium import webdriver
+    driver = webdriver.Chrome()
+
+    The above command will close the browser automatically
+
+    To prevent the browser from automatically closing
+    from selenium import webdriver
+    opts = webdriver.ChromeOptions()
+    opts.add_experimental_option("detach", True)
+    driver = webdriver.Chrome(opts)
+
+##-----------------------------------------------------------------------------------------------------------------
+
+Initialize Firefox browser
+
+    from selenium import webdriver
+    driver = webdriver.Firefox(opts)
+
+    Firefox browser will not close automatically. So no need to consider FirefoxOptions and add_experimental_option attribute
+
+##-----------------------------------------------------------------------------------------------------------------
+
+Initialize the Edge browser
+
+    from selenium import webdriver
+    driver = webdriver.Edge()
+
+    The above command will close the browser automatically
+
+    To prevent the browser from automatically closing
+    from selenium import webdriver
+    opts = webdriver.EdgeOptions()
+    opts.add_experimental_option("detach", True)
+    driver = webdriver.Edge(opts)
+
+###################################################################################################################
+
+To launch the application       :   driver.get("url")
+To maximize the window          :   driver.maximize_window()
+To minimize the window          :   driver.minimize_window()
+To go back                      :   driver.back()
+To go forward                   :   driver.forward()
+To refresh                      :   driver.refresh()
+To close the active window      :   driver.close()
+To close all the windows        :   driver.quit()
+
+    Few properties
+            *   current_url     :   This gives the url of the page
+                                    SYNTAX  :   driver.current_url
+            *   name            :   This gives the name of the browser
+                                    SYNTAX  :   driver.name
+            *   title           :   This gives the title of the page
+                                    SYNTAX  :   driver.title
+
+###################################################################################################################
+
+WEB-ELEMENT METHODS     :   To find and to interact with the web-elements we have web-element methods.
+There are 2 types of web-element methods
+
+*   find_element    :   To find and to interact with the web-element, we go for find_element
+                        Return type is a web-element
+                        Can locate only the first occurance.
+                        If the element is not located, find_element will give NoSuchElementException
+                        SYNTAX  :   driver.find_element("locator_name", "locator_value")
+
+
+*   find_elements   :   To find and to interact with the web-elements, we go for find_elements
+                        Return type is list of web-elements
+                        Can locate all the occurances
+                        If the elements are not located, then find_elements will give empty list
+                        SYNTAX  :   driver.find_elements("locator_name", "locator_value")
+
+###################################################################################################################
+
+LOCATORS    :   To locate the web-elements we go for locators
+
+There are 8 types of locators
+    *   id                  :   id is an attribute which is also a locator
+                                If we have "id" attribute, then we can go for "id" locator.
+                                Performance is faster compared to the other locators
+                                SYNTAX  :   driver.find_element("id", "id_value")
+
+    *   name                :   name is an attribute which is also a locator
+                                If we have "name" attribute, then we can go for "name" locator.
+                                name is not unique
+                                SYNTAX  :   driver.find_element("name", "name_value")
+
+    *   class name          :   "class" is an attribute, "class name" is a locator
+                                If we have "class" attribute, then we can go for "class name" locator.
+                                DRAWBACKS
+                                    *   class name is not unique
+                                        Whenever there are multiple occurances, class name locator will always consider the first occurance
+                                    *   Cannot locate the spaces.
+                                        Whenever there is a space in the value of the class attribute, we should replace the space with dot(.)
+                                SYNTAX  :   driver.find_element("class name", "value")
+
+    *   tag name            :   We can locate the web-elements using their tagname.
+                                But tagname will always consider the first occurance
+                                SYNTAX  :   driver.find_element("tag name", "tagname")
+
+    *   link text           :   The text is present between the anchor tag, we call it as a link text.
+                                To locate the link texts, we use "link text" locator
+                                link text can only consider the anchor tag elements
+                                If multiple elements are having same link text, then this locator will consider only the first occurance
+                                SYNTAX  :   driver.find_element("link text", "text")
+
+    *   partial link text   :   Same as link text. Here also the tagname should be anchor.
+                                Instead of locating the elements using complete text, we use partial portion of the text to locate it.
+                                SYNTAX  :   driver.find_element("partial link text", "partial text")
+
+    *   css selector        :   To locate the web-elements using any attribute, we go for css selector
+                                SYNTAX  :   tagname[attr_name="attr_value"]
+
+                                DRAWBACKS
+                                *   Cannot locate text using css selector
+                                *   Indexing is not possible
+                                    Incase of multiple occurances, css selector will always consider the first occurance
+                                *   Backtraversing is not possible
+
+    *   xpath               :   To locate the web-elements uniquely on the web-application we go for xpath
+                                There are 2 types of xpath
+                                *   Absolute xpath  :   Starts from the root of html
+                                                        We use / to write the absolute xpath
+                                                        / represents immediate child
+                                                        Very lengthy and time consuming
+                                                        Reusability is not possible
+                                                        Locating dynamically changing elements are not supported very well.
+
+                                *   Relative xpath  :   Does not start from the root of html
+                                                        We use // to write the relative xpath
+                                                        // represents any child
+
+                                                        Attributes      :   //tagname[@attr_name="attr_value"]
+                                                        text            :   //tagname[text()="text"]
+                                                        contains        :   //tagname[contains(text(), "partial_text")]
+                                                        Group indexing  :   (any_xpath)[index_num]
+                                                        Dependent-independent xpath
+                                                            *   Identify the dependent-independent elements
+                                                            *   Write the xpath of the independent element
+                                                            *   Traverse back(/..) until we get the common match for dep-ind elements
+                                                            *   Continue writing the xpath of the dependent element
+
+###################################################################################################################
+
+SYNCHRONIZATION     :   Matching the speed of the webdriver to the speed of the web-application.
+
+There are 2 types of synchronization
+*   unconditional sychronization    :   No conditions are passed
+            We achieve unconditional sychronization by passing time.sleep()
+            It is a static wait
+            Unnecessary wait is too much
+
+*   conditional synchronization     :   Conditions are passed
+        There are 2 types
+
+        *   implicit_wait   :   Conditions are defined internally
+                                SYNTAX  :   driver.implicitly_wait(n)
+                                whenever there is a delay in the loading of the web-elements, implicit_wait will automatically
+                                make our driver wait for maximum of "n" seconds.
+                                As soon as the element is located, it will start performing the operations right away.
+                                There is no unnecessary wait.
+                                One implicit_wait is sufficient for the whole program
+
+        *   explicit_wait   :   Conditions will be given externally
+                                We have to import WebDriverWait and expected_conditions
+
+                                from selenium.webdriver.support.ui import WebDriverWait
+                                from selenium.webdriver.support import expected_conditions
+
+                                wait_obj = WebDriverWait(driver, timeouttime)
+
+###################################################################################################################
+
+LISTBOXES/DROPDOWNS     :   If the tagname of the listbox  is "select", then it is a "standard listbox"
+    We have two types
+    *   single-select listbox   :   If we can select only one element from the dropdown, then it is a single-select listbox
+    *   multi-select listbox    :   If we can select multiple elements from the dropdown, then it is a multi-select listbox
+
+    We handle single-select and multi-select listboxes in the same way
+
+    To handle the single select listboxes, we have to import Select class
+
+    from selenium.webdriver.support.select import Select
+    select_obj = Select(listbox_having_select_tag)
+
+    To select the elements from the dropdown, we have 3 attributes
+    *   select_by_index         :   Here we select the elements of the dropdown by passing the index number.
+                                    Index numbers starts from 0
+                                    SYNTAX  :   select_obj.select_by_index(index_num)
+
+    *   select_by_value         :   Here we select the elements of the dropdown by passing the value of the value attribute
+                                    SYNTAX  :   select_obj.select_by_value("value")
+
+    *   select_by_visible_text  :   Here we select the elements of the dropdown by passing the text visible
+                                    SYNTAX  :   select_obj.select_by_visible_text("text")
+
+
+    NOTE    :   If the listbox is not standard, then we have to locate the web-elements and then click on it
+
+    Incase of multi-select listboxes, we can de-select the elements from the dropdown
+    We have 3 attributes to deselect the elements from the dropdown
+    *   deselect_by_index     :   Will deselect the element which is present in that index number
+                                SYNTAX  :   select_obj.deselect_by_index(index_num)
+
+    *   deselect_by_value     :   Will deselect the element of the value passed
+                                SYNTAX  :   select_obj.deselect_by_value("value")
+
+    *   deselect_by_visible_text  :   Will deselect the element having the given text
+                                SYNTAX  :   select_obj.deselect_by_visible_text("text")
+
+
+    *   select_obj.deselect_all()   :   This will deselect all the selected elements
+
+###################################################################################################################
+
+ALERTS  :   It is just a pop-up message that appears on the browser and it requires the user to perform the action
+            Alerts are not inspectable
+            If it is inspectable, then it is not an alert.
+            To handle the alerts, we should switch the driver to the alert
+
+            SYNTAX  :   alert_obj = driver.switch_to.alert
+                        To handle the alerts, there are two attributes
+                        *   accept  :   To accept the alert, we use this
+                                        SYNTAX  :   alert_obj.accept()
+                        *   dismiss :   To dismiss the alert, we use this
+                                        SYNTAX  :   alert_obj.dismiss()
+
+            There are different types of alerts
+            *   simple alert            :   If the alert is having only one option, then we call it as a simple alert
+                                            We should switch the driver to the alert.
+                                            To handle simple alert we can use alert_obj.accept() or alert_obj.dismiss()
+
+            *   confirmation alert      :   This asks for user confirmation.
+                                            It will have two options, YES/NO, OK/CANCEL, AGREE/DISAGREE,..
+                                            We should switch the driver to the alert.
+                                            To click on YES/OK/AGREE        --> alert_obj.accept()
+                                            To click on NO/CANCEL/DISAGREE  --> alert_obj.dismiss()
+
+            *   prompt alert            :   Here user should enter the data to the alert
+                                            We should switch the driver to the alert.
+                                            alert_obj.send_keys("data")
+                                            alert_obj.accept()
+
+            *   Authentication popup    :   To launch the application, we have to give the username and password
+                                            We cant inspect the popup and also we cant switch the driver to the pop-up
+                                            So, we will give the username and password while launching the web-application only
+                                            SYNTAX  :   https://username:password@url
+
+            *   file-upload pop-up      :   file_path = r'absolute_path_of_file'
+                                            webelement.send_keys(file_path)
+
+            *   push notifications      :   The notifications such as "Allow IRCTC to send notifications,."
+                                            Such pop-ups we call them as push notifications.
+                                            We cant predict them,
+                                            So instead of handling them we disable them
+
+                                            from selenium import webdriver
+                                            opts = webdriver.BrowserOptions()
+                                            opts.add_argument("--disable-notifications")
+                                            driver = webdriver.Browser(opts)
+
+###################################################################################################################
+
+ACTIONCHAINS    :   The operations which are performed using mouse/keyboard, we call them as "low-level" operations.
+                    To perform "low-level" operations in selenium, we go for ActionChains
+
+                    First we have to import ActionChains
+                    To perform keyboard related operations, we have to import Keys
+
+                    from selenium.webdriver.common.action_chains import ActionChains
+                    from selenium.webdriver.common.keys import Keys
+
+                    ac_obj = ActionChains(driver)
+
+                    Mouse hovering          :   ac_obj.move_to_element(element).perform()
+                    Right click             :   ac_obj.context_click(element).perform()
+                    Double click            :   ac_obj.double_click(element).perform()
+                    Drag and drop           :   ac_obj.drag_and_drop(draggable_ele, droppable_ele).perform()
+                    Scrolling operations    :
+                        To specific element :   ac_obj.scroll_to_element(element).perform()
+                        Page down           :   ac_obj.send_keys(Keys.PAGE_DOWN).peform()
+                        Page up             :   ac_obj.send_keys(Keys.PAGE_UP).perform()
+                        End of the page     :   ac_obj.send_keys(Keys.END).perform()
+                        To start of page    :   ac_obj.send_keys(Keys.HOME).perform()
+
+                    Keyboard related        :   ac_obj.send_keys(Keys.KEY).perform()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

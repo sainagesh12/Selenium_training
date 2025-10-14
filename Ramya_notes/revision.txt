@@ -1,0 +1,333 @@
+Selenium    :   To automate the "web-applications",  we use selenium
+
+To install selenium
+    Go to command prompt    -->     pip install selenium
+    The above command will install the latest version of selenium
+
+    To install the specific version of selenium
+    Go to command prompt    -->     pip install selenium==version
+
+    To upgrade the selenium version
+    Go to command prompt    -->     pip install --upgrade selenium
+                                    pip install -U selenium
+
+    To upgrade to a specific version
+    Go to command prompt    -->     pip install --upgrade selenium==version
+                                    pip install -U selenium==version
+
+To check if selenium is installed properly or not
+        Go to command prompt    -->     pip show selenium
+        Tha above command will give all the details about selenium
+
+To check the selenium version
+        import selenium
+        selenium.__version__
+
+In command prompt
+    *   pip list        --> This gives the list of all the installed packages
+    *   pip --version   --> This gives the list of all the installed packages
+
+To check if selenium is available in the project
+    Open Pycharm    --> click on hamburger button --> file -->  settings    --> Project:ProjectName --> Python Interpreter
+    This will give the list of all the available packages
+    Check for selenium
+    If selenium is available, then selenium is present in the project
+    If selenium is not available, then selenium is not present in the project
+
+When selenium is not available, click on "+" and enter the package name and install the package
+
+####################################################################################################################
+
+SELENIUM ARCHITECTURE
+
+CLIENT LIBRARIES / LANGUAGE BINDINGS
+•	Selenium supports multiple languages such as Python, Java, C#, JavaScript, Ruby.
+•	Client libraries provide various methods to perform different browser actions. e.g. get, title, find_element.
+•	As automation developers we call these methods from our development environment. e.g. VSCode
+•	Once we execute the script, the client libraries convert our code that we have written into a JSON (JavaScript Object Notation) format and sent as a request to Driver over HTTP.
+
+BROWSER DRIVERS
+•	Each browser has its own implementation of "WebDriver" protocol (mandatory services that needs to be implemented in order for selenium to interact with browser) called drivers.
+•	The browser drivers are responsible for controlling the actual browsers since the browser implementation details will be known only to the developer of driver.
+•	Each browser driver will be maintained by respective browser vendor. e.g. Chrome Driver is maintained by Google and Safari Driver is maintained by Apple.
+•	Each method in the client library is mapped to a specific web-service in the driver.
+•	The driver interprets the incoming request from the client and controls the actual browser.
+•	Once the browser operation is complete, the response is sent back to the client/client library by driver in JSON format.
+•	Client library interprets the JSON response and prints the response in readable format in the editor console.
+
+###################################################################################################################
+
+Selenium3   :   We had to install the driver objects.
+                Depending on the browser version, we had to install the specific version of driver.
+                And we had to update the driver whenever browser gets updated
+                SYNTAX  :   from selenium import webdriver
+                            driver = webdriver.Browser(executable_path="path_of_driver")
+
+Selenium4   :   No need to install the driver objects.
+                Everything is taken care internally
+                SYNTAX  :   from selenium import webdriver
+                            driver = webdriver.Browser()
+
+###################################################################################################################
+
+Initialize the Chrome browser
+
+    from selenium import webdriver
+    driver = webdriver.Chrome()
+
+    The above command will close the browser automatically
+
+    To prevent the browser from automatically closing
+    from selenium import webdriver
+    opts = webdriver.ChromeOptions()
+    opts.add_experimental_option("detach", True)
+    driver = webdriver.Chrome(opts)
+
+##-----------------------------------------------------------------------------------------------------------------
+
+Initialize Firefox browser
+
+    from selenium import webdriver
+    driver = webdriver.Firefox(opts)
+
+    Firefox browser will not close automatically. So no need to consider FirefoxOptions and add_experimental_option attribute
+
+##-----------------------------------------------------------------------------------------------------------------
+
+Initialize the Edge browser
+
+    from selenium import webdriver
+    driver = webdriver.Edge()
+
+    The above command will close the browser automatically
+
+    To prevent the browser from automatically closing
+    from selenium import webdriver
+    opts = webdriver.EdgeOptions()
+    opts.add_experimental_option("detach", True)
+    driver = webdriver.Edge(opts)
+
+###################################################################################################################
+
+To launch the application       :   driver.get("url")
+To maximize the window          :   driver.maximize_window()
+To minimize the window          :   driver.minimize_window()
+To go back                      :   driver.back()
+To go forward                   :   driver.forward()
+To refresh                      :   driver.refresh()
+To close the active window      :   driver.close()
+To close all the windows        :   driver.quit()
+
+    Few properties
+            *   current_url     :   This gives the url of the page
+                                    SYNTAX  :   driver.current_url
+            *   name            :   This gives the name of the browser
+                                    SYNTAX  :   driver.name
+            *   title           :   This gives the title of the page
+                                    SYNTAX  :   driver.title
+
+###################################################################################################################
+
+WEB-ELEMENT METHODS     :   To find and to interact with the web-elements we have web-element methods.
+There are 2 types of web-element methods
+
+*   find_element    :   To find and to interact with the web-element, we go for find_element
+                        Return type is a web-element
+                        Can locate only the first occurance.
+                        If the element is not located, find_element will give NoSuchElementException
+                        SYNTAX  :   driver.find_element("locator_name", "locator_value")
+
+
+*   find_elements   :   To find and to interact with the web-elements, we go for find_elements
+                        Return type is list of web-elements
+                        Can locate all the occurances
+                        If the elements are not located, then find_elements will give empty list
+                        SYNTAX  :   driver.find_elements("locator_name", "locator_value")
+
+###################################################################################################################
+
+LOCATORS    :   To locate the web-elements we go for locators
+
+There are 8 types of locators
+    *   id                  :   id is an attribute which is also a locator
+                                If we have "id" attribute, then we can go for "id" locator.
+                                Performance is faster compared to the other locators
+                                SYNTAX  :   driver.find_element("id", "id_value")
+
+    *   name                :   name is an attribute which is also a locator
+                                If we have "name" attribute, then we can go for "name" locator.
+                                name is not unique
+                                SYNTAX  :   driver.find_element("name", "name_value")
+
+    *   class name          :   "class" is an attribute, "class name" is a locator
+                                If we have "class" attribute, then we can go for "class name" locator.
+                                DRAWBACKS
+                                    *   class name is not unique
+                                        Whenever there are multiple occurances, class name locator will always consider the first occurance
+                                    *   Cannot locate the spaces.
+                                        Whenever there is a space in the value of the class attribute, we should replace the space with dot(.)
+                                SYNTAX  :   driver.find_element("class name", "value")
+
+    *   tag name            :   We can locate the web-elements using their tagname.
+                                But tagname will always consider the first occurance
+                                SYNTAX  :   driver.find_element("tag name", "tagname")
+
+    *   link text           :   The text is present between the anchor tag, we call it as a link text.
+                                To locate the link texts, we use "link text" locator
+                                link text can only consider the anchor tag elements
+                                If multiple elements are having same link text, then this locator will consider only the first occurance
+                                SYNTAX  :   driver.find_element("link text", "text")
+
+    *   partial link text   :   Same as link text. Here also the tagname should be anchor.
+                                Instead of locating the elements using complete text, we use partial portion of the text to locate it.
+                                SYNTAX  :   driver.find_element("partial link text", "partial text")
+
+    *   css selector        :   To locate the web-elements using any attribute, we go for css selector
+                                SYNTAX  :   tagname[attr_name="attr_value"]
+
+                                DRAWBACKS
+                                *   Cannot locate text using css selector
+                                *   Indexing is not possible
+                                    Incase of multiple occurances, css selector will always consider the first occurance
+                                *   Backtraversing is not possible
+
+    *   xpath               :   To locate the web-elements uniquely on the web-application we go for xpath
+                                There are 2 types of xpath
+                                *   Absolute xpath  :   Starts from the root of html
+                                                        We use / to write the absolute xpath
+                                                        / represents immediate child
+                                                        Very lengthy and time consuming
+                                                        Reusability is not possible
+                                                        Locating dynamically changing elements are not supported very well.
+
+                                *   Relative xpath  :   Does not start from the root of html
+                                                        We use // to write the relative xpath
+                                                        // represents any child
+
+                                                        Attributes      :   //tagname[@attr_name="attr_value"]
+                                                        text            :   //tagname[text()="text"]
+                                                        contains        :   //tagname[contains(text(), "partial_text")]
+                                                        Group indexing  :   (any_xpath)[index_num]
+                                                        Dependent-independent xpath
+                                                            *   Identify the dependent-independent elements
+                                                            *   Write the xpath of the independent element
+                                                            *   Traverse back(/..) until we get the common match for dep-ind elements
+                                                            *   Continue writing the xpath of the dependent element
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
